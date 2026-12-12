@@ -3,7 +3,7 @@
 The site at https://heath.dog (GitHub Pages builds it with Jekyll on every push).
 
 - `/` home: OOTP and Personal
-- `/ootp/` the Perfect Team tools page (`ootp/index.html`)
+- `/ootp/` the Perfect Team page (`ootp/index.html`): a short statement and the Dispatch link. The old tools list was taken off 12/12 (HG); it is in git history at commit 25041b7.
 - `/blog/` lists every post in `_posts/`; shows "coming soon" while there are none
 - `/portfolio/` put away 12/12 (HG): no menu link or home card, and `_config.yml` excludes the folder so it is not published. `portfolio/index.html` is kept; to bring it back, take `portfolio` out of `exclude` and restore the link in `_layouts/default.html` and the card in `index.html`.
 - Look: the OOTP section (`/ootp/`) uses `assets/style.css` (ballpark theme; light = scorecard, dark = night game); everything else uses `assets/magazine.css` (Magazine: Playfair headlines, cobalt accent). `_layouts/default.html` picks by the page address.
