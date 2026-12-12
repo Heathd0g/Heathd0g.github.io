@@ -273,7 +273,7 @@ def write_preview(p, repo, out_dir):
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>%s</style>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script></head>
-<body><nav class="top"><a class="home" href="#">heath<span>.</span>dog</a><a href="#">OOTP</a><a class="on" href="#">Blog</a><a href="#">Portfolio</a></nav>
+<body><nav class="top"><a class="home" href="#">heath<span>.</span>dog</a><a href="#">OOTP</a><a class="on" href="#">Blog</a></nav>
 <main><p style="font:600 .7rem/1 monospace;color:#c33;letter-spacing:.1em">LOCAL PREVIEW (the site renders with kramdown; small differences are possible)</p>
 <p class="post-date">%s</p><h1>%s</h1><article id="a"></article><footer><a href="#">All posts</a></footer></main>
 <script id="md" type="text/plain">%s</script>
