@@ -1,0 +1,669 @@
+/* Diamond Dice — Vintage Printed Cardstock & Press-Box Tabletop Aesthetic */
+
+:root {
+  --desk: #e5ded0;
+  --desk-grain: rgba(58, 48, 34, 0.035);
+  --paper: #faf6ec;
+  --paper-alt: #f2ebdc;
+  --paper-rule: #cfc4ad;
+  --ink: #1d1a16;
+  --ink-soft: #595145;
+  --park-green: #173a28;
+  --park-green-mid: #214e36;
+  --felt: #1e4731;
+  --felt-light: #27593e;
+  --dirt: #c59b6d;
+  --crimson: #a62621;
+  --crimson-dark: #6f1713;
+  --navy: #1b365d;
+  --chalk: #f4efe3;
+  --ochre: #8b550e;
+  --oak: #6a4c2d;
+  --highlight: #f4df82;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--desk);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 23px, var(--desk-grain) 23px, var(--desk-grain) 24px),
+    repeating-linear-gradient(90deg, transparent, transparent 23px, var(--desk-grain) 23px, var(--desk-grain) 24px);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+.hidden { display: none !important; }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--park-green);
+  color: var(--chalk);
+  border-bottom: 3px double #d8ccb2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark { display: block; flex-shrink: 0; }
+.brand-title {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.11em;
+  color: var(--chalk);
+  line-height: 1.1;
+}
+.brand-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #b7cdb9;
+  margin-top: 2px;
+}
+
+.masthead-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tactile Print Buttons */
+.btn {
+  appearance: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
+}
+.btn:hover:not(:disabled) {
+  background: #fffdf7;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 var(--ink);
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-masthead {
+  background: var(--park-green-mid);
+  color: var(--chalk);
+  border-color: #d8ccb2;
+  box-shadow: 0 2px 0 #0d2217;
+}
+.btn-masthead:hover:not(:disabled) {
+  background: #2b6245;
+}
+
+.btn-roll {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--crimson);
+  color: #fffdf8;
+  border-color: var(--crimson-dark);
+  box-shadow: 0 2.5px 0 var(--crimson-dark);
+}
+.btn-roll:hover:not(:disabled) {
+  background: #bc2c26;
+}
+.btn-roll:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0.5px 0 var(--crimson-dark);
+}
+
+.btn-dugout {
+  background: var(--paper-alt);
+  border-color: #3a342c;
+}
+.btn-dugout:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.btn.btn-active {
+  background: var(--navy);
+  border-color: #10223b;
+  color: #fff;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.btn.btn-active:hover:not(:disabled) {
+  background: #244675;
+}
+
+.btn-primary-green {
+  background: var(--park-green);
+  border-color: #0e2418;
+  color: var(--chalk);
+  box-shadow: 0 2px 0 #0e2418;
+}
+.btn-primary-green:hover:not(:disabled) {
+  background: var(--park-green-mid);
+}
+
+/* Main Workspace */
+.tabletop-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 16px 26px;
+}
+
+/* Manual Stadium Scoreboard */
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  background: var(--park-green);
+  color: var(--chalk);
+  border: 2px solid #0e2217;
+  outline: 1px solid rgba(244, 239, 227, 0.25);
+  outline-offset: -5px;
+  border-radius: 3px;
+  padding: 11px 16px;
+  box-shadow: 3px 3px 0 rgba(29, 26, 22, 0.22);
+  margin-bottom: 14px;
+}
+
+table.linescore {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+}
+table.linescore th {
+  color: #b8d0c0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px 5px;
+  text-align: center;
+  border-bottom: 1px solid rgba(244, 239, 227, 0.28);
+}
+table.linescore th.team-col {
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, Helvetica, sans-serif;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+table.linescore td {
+  padding: 5px 6px;
+  text-align: center;
+  color: var(--chalk);
+  border-right: 1px solid rgba(244, 239, 227, 0.08);
+}
+table.linescore td.team-col {
+  text-align: left;
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  padding-right: 12px;
+  border-right: 1px solid rgba(244, 239, 227, 0.24);
+}
+table.linescore td.tot-r {
+  color: #f6df96;
+  font-weight: 800;
+  font-size: 15px;
+  border-left: 1.5px solid rgba(244, 239, 227, 0.34);
+  background: rgba(0, 0, 0, 0.14);
+}
+table.linescore td.cur-inn {
+  background: rgba(244, 239, 227, 0.14);
+  border-bottom: 2px solid #f6df96;
+  font-weight: 800;
+}
+
+.status-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  min-width: 196px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(244, 239, 227, 0.24);
+}
+.inning-pill {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f6df96;
+}
+.outs-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #c7d9cc;
+}
+.out-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #0e2318;
+  border: 1.5px solid #80a890;
+}
+.out-dot.lit {
+  background: #d94136;
+  border-color: #f4efe3;
+}
+.manager-note {
+  font-size: 11px;
+  color: #b7cdb9;
+}
+
+/* 3-Column Tabletop Grid */
+.arena-grid {
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr) 356px;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .arena-grid { grid-template-columns: 1fr; }
+}
+
+/* Physical Strat-Style Printed Index Card */
+.strat-card {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid #2b2620;
+  border-top: 5px solid var(--team-accent, var(--park-green));
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(29, 26, 22, 0.16);
+  padding: 10px 11px;
+}
+.strat-card.card-active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--crimson), 4px 4px 0 rgba(29, 26, 22, 0.22);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+}
+.card-name {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.card-meta {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.card-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.card-tag.tired {
+  background: var(--crimson);
+  color: #fff;
+}
+
+table.strat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10.6px;
+}
+table.strat-table th {
+  text-align: center;
+  padding: 3px 2px;
+  background: #2b2620;
+  color: var(--paper);
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid #2b2620;
+}
+table.strat-table td {
+  padding: 2.5px 3px;
+  border: 1px solid var(--paper-rule);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 106px;
+}
+table.strat-table tbody tr:nth-child(even) td:not(.roll-num):not(.cell-rolled) {
+  background: rgba(207, 196, 173, 0.18);
+}
+table.strat-table td.roll-num {
+  font-weight: 800;
+  background: var(--paper-alt);
+  color: var(--ink);
+  width: 24px;
+}
+table.strat-table td.cell-hit { color: #165234; font-weight: 700; }
+table.strat-table td.cell-hr { color: var(--crimson); font-weight: 800; }
+table.strat-table td.cell-x { color: var(--navy); font-weight: 700; }
+table.strat-table td.cell-pk { color: var(--ochre); font-weight: 700; }
+table.strat-table td.cell-rolled {
+  background: var(--highlight) !important;
+  color: var(--ink) !important;
+  font-weight: 900 !important;
+  outline: 2px solid var(--crimson);
+  outline-offset: -2px;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.tired-callout {
+  color: var(--crimson);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* Center Tabletop Column */
+.center-board {
+  background: var(--paper);
+  border: 1.5px solid #2b2620;
+  border-radius: 3px;
+  padding: 12px 14px;
+  box-shadow: 3px 3px 0 rgba(29, 26, 22, 0.16);
+}
+
+.diamond-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--felt);
+  border: 2px solid #122c1e;
+  border-radius: 2px;
+  padding: 6px 8px 4px;
+}
+.board-svg {
+  width: 100%;
+  max-width: 396px;
+  height: auto;
+  display: block;
+}
+
+/* Felt-Lined Wooden Dice Tray */
+.dice-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  background: #1a3e2b;
+  border: 3px solid var(--oak);
+  outline: 1px solid #2b2620;
+  border-radius: 3px;
+}
+.die-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.die-slot.d20-slot {
+  padding-left: 14px;
+  border-left: 1px solid rgba(244, 239, 227, 0.22);
+}
+
+.die-face {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.14s ease;
+}
+.die-face.rolling {
+  transform: rotate(16deg) scale(1.06);
+}
+.die-svg {
+  width: 46px;
+  height: 46px;
+  display: block;
+}
+
+.die-d20-wrap {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #2b2620;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+.die-d20-inner {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #efe6d2;
+  color: var(--ink);
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.die-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #c8dacd;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* Press-Box Play Callout */
+.result-banner {
+  padding: 9px 12px;
+  background: var(--paper-alt);
+  border: 1px solid var(--paper-rule);
+  border-left: 4px solid #3a342c;
+  min-height: 54px;
+  margin-bottom: 10px;
+}
+.result-banner.res-hr {
+  border-left-color: var(--crimson);
+  background: #f9ebe8;
+}
+.result-banner.res-hit {
+  border-left-color: #1c6b43;
+  background: #edf5ef;
+}
+.result-banner.res-out {
+  border-left-color: #5b554b;
+}
+.result-main {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.result-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+/* Dugout Action Bar */
+.dugout-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--paper-rule);
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+/* Ruled Scorebook Play-by-Play Ledger */
+.pbp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 9px;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.pbp-log {
+  max-height: 150px;
+  overflow-y: auto;
+  background: #fbf8f0;
+  border: 1px solid var(--paper-rule);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.pbp-row {
+  padding: 4px 0;
+  border-bottom: 1px solid #e4dbc7;
+  color: var(--ink);
+}
+.pbp-row:last-child { border-bottom: none; }
+.pbp-inn {
+  color: var(--ink-soft);
+  font-weight: 700;
+  margin-right: 7px;
+}
+.pbp-row.hr { color: var(--crimson); font-weight: 700; }
+.pbp-row.hit { color: #165234; font-weight: 600; }
+.pbp-row.sub { color: var(--navy); font-style: italic; }
+.pbp-row.error { color: var(--ochre); font-weight: 600; }
+
+/* Printed Ledger Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.58);
+  z-index: 60;
+}
+.modal-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(820px, 94vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  padding: 18px 20px;
+  z-index: 70;
+  box-shadow: 6px 6px 0 rgba(20, 18, 15, 0.32);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+.modal-head h2 {
+  margin: 0;
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 18px;
+}
+
+table.boxscore {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+table.boxscore th {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+table.boxscore th.r, table.boxscore td.r {
+  text-align: right;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+table.boxscore td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+select.modal-select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 2px;
+  border: 1.5px solid #4a4237;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.boxscore-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 740px) {
+  .boxscore-grid { grid-template-columns: 1fr; }
+}
