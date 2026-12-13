@@ -667,3 +667,27 @@ select.modal-select {
 @media (max-width: 740px) {
   .boxscore-grid { grid-template-columns: 1fr; }
 }
+
+.name-short { display: none; }
+@media (max-width: 740px) {
+  /* Phones: short team names, status strip under the line score */
+  .scoreboard { grid-template-columns: 1fr; gap: 8px; padding: 10px 10px; }
+  .name-full { display: none; }
+  .name-short { display: inline; }
+  table.linescore { font-size: 12px; }
+  table.linescore th, table.linescore td { padding: 4px 3px; }
+  table.linescore td.team-col { font-size: 13px; padding-right: 6px; }
+  table.linescore td.tot-r { font-size: 13px; }
+  .status-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding-left: 0;
+    padding-top: 8px;
+    border-left: 0;
+    border-top: 1px solid rgba(244, 239, 227, 0.24);
+  }
+  .manager-note { width: 100%; }
+}

@@ -84,7 +84,7 @@ function renderScoreboard(g) {
     const activeMark = !g.gameOver && ((side === "away" && g.half === "top") || (side === "home" && g.half === "bot")) ? "* " : "";
     return `
       <tr>
-        <td class="team-col">${activeMark}${esc(team.name)}</td>
+        <td class="team-col">${activeMark}<span class="name-full">${esc(team.name)}</span><span class="name-short">${esc(team.short)}</span></td>
         ${cells}
         <td class="tot-r">${teamRuns(team)}</td>
         <td>${team.hits}</td>
@@ -101,7 +101,7 @@ function renderScoreboard(g) {
     <section class="scoreboard">
       <div style="overflow-x:auto">
         <table class="linescore">
-          <thead><tr><th class="team-col">${esc(g.park.name)} (${esc(g.park.era)})</th>${headers}<th>R</th><th>H</th><th>E</th></tr></thead>
+          <thead><tr><th class="team-col"><span class="name-full">${esc(g.park.name)} (${esc(g.park.era)})</span></th>${headers}<th>R</th><th>H</th><th>E</th></tr></thead>
           <tbody>
             ${mkRow(g.away, "away")}
             ${mkRow(g.home, "home")}
