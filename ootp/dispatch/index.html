@@ -102,7 +102,7 @@ td.hot { color: var(--red); font-weight: 600; }
   </nav>
   <main id="page"><div class="empty">The presses are warming up. Editions appear here after <code>pt.py gazette</code>.</div></main>
   <footer class="foot">
-    <p><b>A note from the masthead.</b> The paper, its writers, the bench coach, the scouts and the fans are made up, and so is every quote, the players' included: no player said any of it. Every statistic is copied from the game's exports as printed: OPS+ and ERA+ are the game's own columns, 100 is league average.</p>
+    <p><b>A note from the masthead.</b> The paper, its writers, the bench coach, the scouts and the fans are made up, and so is every quote, the players' included: no player said any of it. Every statistic is copied from the game's exports as printed: OPS+ and ERA+ are the game's own columns, 100 is league average. The Statistician's Report counts its figures from those same exports and prints each with its count; its cut-offs are the desk's own, and it gives no advice on who should play.</p>
     <p id="src"></p>
   </footer>
 </div>
@@ -168,6 +168,13 @@ function render(id) {
     else cols.push(['RD/G', function (r) { return (r.rd > 0 ? '+' : '') + r.rd.toFixed(2); }]);
     P.appendChild(table(cols, iss.standings, function (r) { return r.us; }));
   }
+
+  // HG 12/10, the Statistician's Report: a Statistics Desk edition carries its own tables ({title, note, cols, rows}; first column is words) and no box scores.
+  (iss.tables || []).forEach(function (t) {
+    var th = el('div', 'section-h'); th.appendChild(el('span', '', t.title)); th.appendChild(el('small', '', t.note || '')); P.appendChild(th);
+    P.appendChild(table(t.cols.map(function (c, k) { return [c, function (r) { return r[k]; }, k === 0 ? 'l' : '']; }), t.rows));
+  });
+  if (!(iss.hitters && iss.hitters.length) && !(iss.pitchers && iss.pitchers.length)) { fit(); return; }
 
   var bh = el('div', 'section-h'); bh.appendChild(el('span', '', 'The ' + (iss.club || 'Day-Trippers') + ', Line by Line'));
   bh.appendChild(el('small', '', 'Most playing time first. Red marks OPS+ or ERA+ of 130 and up.')); P.appendChild(bh);
